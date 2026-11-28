@@ -63,9 +63,64 @@ Minified builds of WebUI can be found here [Suwayomi-WebUI-preview](https://gith
 Additionally, there is an online build of the WebUI preview version that is available [here](https://suwayomi-webui-preview.github.io/).
 _Make sure to set your Suwayomi-Server hostname in Settings or you'll get infinite loading._ Also note that its the **latest** revision of WebUI and might not work correctly if you connect to a stable build of Suwayomi-Server.
 
-## Contributing and Technical info
+## Building
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+Install [Bun](https://bun.com) (see `packageManager` in `package.json` for the version). [Vite](https://vite.dev) builds the app.
+
+| Command           | What it does                                                                            |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `bun run dev`     | Runs the app in development mode on [http://localhost:3000](http://localhost:3000)      |
+| `bun run preview` | Runs a local preview of the production build                                            |
+| `bun run build`   | Creates the [production build](https://vite.dev/guide/build.html) in the `build` folder |
+| `bun run test`    | Runs the tests                                                                          |
+| `bun run lint`    | Checks the code with Biome                                                              |
+| `bun run format`  | Formats the code with Biome                                                             |
+| `bun run tsc`     | Checks the types                                                                        |
+
+These commands install the dependencies or expect them to be installed with `bun install`. The development server
+connects to the server set in `.env`, which has to allow its origin (`server.corsAllowedOrigins`).
+
+## Contributing
+
+Everything from [where should I start](https://github.com/Suwayomi/Suwayomi-Server/blob/master/CONTRIBUTING.md#where-should-i-start)
+in Suwayomi-Server applies here.
+
+### Project structure
+
+| Folder                      | Content                       |
+| --------------------------- | ----------------------------- |
+| `src/models/<feature>`      | Types and constants           |
+| `src/views/<feature>`       | Components and screens        |
+| `src/controllers/<feature>` | Services, hooks and stores    |
+| `src/lib`                   | Server requests and libraries |
+
+`utils`, `contexts`, `workers` and `hoc` are grouped by feature as well.
+
+### Coding style guide
+
+**Note:** Some of the below are new, refactor the code to match the style guide where you see inconsistency.
+
+- Don't use relative imports.
+- All styling must be applied with the MUI system (`sx` or `styled`).
+- Only use the `style` prop for highly dynamic styling.
+- Any new or changed string that might be shown to the user has to use the Lingui macros.
+
+### WebUI to [Server](https://github.com/Suwayomi/Suwayomi-Server) mapping
+
+For the server to be able to automatically download the latest compatible WebUI version, the
+[version to server version mapping file](versionToServerVersionMapping.json) has to be provided.
+
+The order of the version mapping is important and has to be sorted by latest WebUI version to the oldest version.
+The latest version will always be `PREVIEW`.
+
+Update it when:
+
+- changes get added that require a new minimum server version
+  - **update:** the mapped server version for the `PREVIEW` version
+- releasing a new version
+  - **update:** in case the minimum server version has
+    - not changed: the latest WebUI version mapping that is not the `PREVIEW` version has to be updated
+    - changed: add a new entry below the `PREVIEW` version with the mapped server version from `PREVIEW`
 
 ## License
 

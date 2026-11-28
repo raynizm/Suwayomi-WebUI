@@ -18,7 +18,7 @@
         "createCommitChangelog": "bun tools/scripts/release/createCommitChangelog.ts",
         "createReleaseChangelog": "bun tools/scripts/release/createReleaseChangelog.ts",
         "updateDeps": "bun tools/scripts/updateDependencies.ts",
-        "gql:codegen-base": "graphql-codegen --config gql_codegen.ts",
+        "gql:codegen-base": "graphql-codegen --require dotenv/config --config .codegenrc.yml",
         "gql:codegen-formatter": "bun tools/scripts/codegenFormatter.ts",
         "gql:codegen": "bun run gql:codegen-base && bun run gql:codegen-formatter && bun run format",
         "i18n:extract": "lingui extract --locale en --clean",
@@ -129,7 +129,12 @@
     "packageManager": "bun@1.4.5",
     "overrides": {
         "@swc/core": "1.15.11",
-        "prosemirror-view": "1.43.0"
+        "prosemirror-view": "1.43.0",
+        "prosemirror-model": "1.25.13",
+        "prosemirror-transform": "1.12.7",
+        "prosemirror-changeset": "2.4.6",
+        "prosemirror-dropcursor": "1.8.4",
+        "prosemirror-history": "1.5.2"
     },
     "trustedDependencies": [
         "@swc/core",

@@ -6,7 +6,7 @@
         "useIgnoreFile": true
     },
     "files": {
-        "includes": ["**", "!.github", "!src/lib/graphql/generated", "!CHANGELOG.md"]
+        "includes": ["**", "!.github", "!CHANGELOG.md"]
     },
     "formatter": {
         "indentStyle": "space",
@@ -251,7 +251,7 @@
             }
         },
         {
-            "includes": ["**/*.config.ts", "**/*.config.js", "gql_codegen.ts", "**/*.d.ts"],
+            "includes": ["**/*.config.ts", "**/*.config.js", "**/*.d.ts"],
             "linter": {
                 "rules": {
                     "style": {
@@ -271,6 +271,12 @@
                         "noRestrictedImports": "off"
                     }
                 }
+            }
+        },
+        {
+            "includes": ["src/lib/graphql/generated/**"],
+            "linter": {
+                "enabled": false
             }
         }
     ]
