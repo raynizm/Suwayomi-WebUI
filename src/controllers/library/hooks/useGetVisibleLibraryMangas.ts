@@ -10,23 +10,18 @@ import { StringParam, useQueryParam } from 'use-query-params';
 import { useMemo } from 'react';
 import { useMetadataServerSettings } from '@/controllers/settings/services/ServerSettingsMetadata.ts';
 import type { ChapterType, MangaType, TrackRecordType } from '@/lib/graphql/generated/graphql-base.types.ts';
-import { enhancedCleanup } from '@/utils/base/Strings.ts';
+import { querySearchManga, type TMangaQueryFilter } from '@/utils/library/LibrarySearch.utils.ts';
 import { createFuzzySearch, fuzzySearch } from '@/utils/base/FuzzySearch.ts';
 import { useGetCategoryMetadata } from '@/controllers/category/services/CategoryMetadata.ts';
 import type { LibraryOptions, LibrarySortMode } from '@/models/library/Library.types.ts';
 import { FilterMode } from '@/models/library/Library.types.ts';
 import type { CategoryIdInfo, CategoryMetadataInfo } from '@/models/category/Category.types.ts';
 import type {
-    MangaArtistInfo,
-    MangaAuthorInfo,
     MangaChapterCountInfo,
-    MangaDescriptionInfo,
     MangaDownloadInfo,
-    MangaGenreInfo,
     MangaIdInfo,
     MangaInLibraryInfo,
     MangaSourceIdInfo,
-    MangaSourceNameInfo,
     MangaStatusInfo,
     MangaTitleInfo,
     MangaUnreadInfo,
@@ -68,45 +63,6 @@ const triStateFilterBoolean = (triState: NullAndUndefined<boolean>, status?: boo
         () => !!status,
         () => !status,
     );
-
-const performSearch = (
-    queries: NullAndUndefined<string>[] | undefined,
-    strings: NullAndUndefined<string>[],
-): boolean => {
-    const actualQueries = queries?.filter((query) => query != null);
-    const actualStrings = strings?.filter((str) => str != null);
-
-    if (!actualQueries?.length) {
-        return true;
-    }
-
-    const cleanedUpQueries = actualQueries.map(enhancedCleanup);
-    const cleanedUpStrings = actualStrings.map(enhancedCleanup).join(', ');
-
-    return cleanedUpQueries.every((query) => cleanedUpStrings.includes(query));
-};
-
-type TMangaQueryFilter = MangaTitleInfo &
-    MangaGenreInfo &
-    MangaDescriptionInfo &
-    MangaArtistInfo &
-    MangaAuthorInfo &
-    MangaSourceIdInfo &
-    MangaSourceNameInfo;
-const querySearchManga = (
-    query: NullAndUndefined<string>,
-    { title, genre: genres, description, artist, author, source, sourceId }: TMangaQueryFilter,
-): boolean =>
-    performSearch([query], [title]) ||
-    performSearch(
-        query?.split(','),
-        genres.map((genre) => enhancedCleanup(genre)),
-    ) ||
-    performSearch([query], [description]) ||
-    performSearch([query], [artist]) ||
-    performSearch([query], [author]) ||
-    performSearch([query], [source?.displayName]) ||
-    performSearch([query], [sourceId]);
 
 const listTriStateBooleanFilter = (
     mode: FilterMode,
