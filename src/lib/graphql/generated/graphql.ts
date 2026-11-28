@@ -3604,12 +3604,12 @@ export type SourceBrowseFieldsFragment = {
     homeUrl: string | null;
     isConfigurable: boolean;
     supportsLatest: boolean;
-    extension: { __typename: 'ExtensionType'; pkgName: string; name: string; isObsolete: boolean };
     id: string;
     name: string;
     displayName: string;
     lang: string;
     iconUrl: string;
+    extension: { __typename: 'ExtensionType'; pkgName: string; name: string; isObsolete: boolean };
     meta: Array<{ __typename: 'SourceMetaType'; sourceId: string; key: string; value: string }>;
     filters: Array<
         | { __typename: 'CheckBoxFilter'; name: string; type: 'CheckBoxFilter'; CheckBoxFilterDefault: boolean }
@@ -4005,12 +4005,12 @@ export type GetSourceBrowseQuery = {
         homeUrl: string | null;
         isConfigurable: boolean;
         supportsLatest: boolean;
-        extension: { __typename: 'ExtensionType'; pkgName: string; name: string; isObsolete: boolean };
         id: string;
         name: string;
         displayName: string;
         lang: string;
         iconUrl: string;
+        extension: { __typename: 'ExtensionType'; pkgName: string; name: string; isObsolete: boolean };
         meta: Array<{ __typename: 'SourceMetaType'; sourceId: string; key: string; value: string }>;
         filters: Array<
             | { __typename: 'CheckBoxFilter'; name: string; type: 'CheckBoxFilter'; CheckBoxFilterDefault: boolean }

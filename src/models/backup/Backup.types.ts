@@ -14,7 +14,8 @@ export enum BackupFlagGroup {
     SETTINGS = 'settings',
 }
 
-export type BackupFlag = keyof PartialBackupFlagsInput;
+// the web app has no option for the user settings, the server applies its default for them
+export type BackupFlag = keyof Omit<PartialBackupFlagsInput, 'includeUserSettings'>;
 
 export type BackupFlagInclusionState = Record<BackupFlag, boolean>;
 
