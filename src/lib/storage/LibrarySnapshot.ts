@@ -9,7 +9,7 @@
 import type { DocumentNode } from '@apollo/client';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { AppStorage } from '@/lib/storage/AppStorage.ts';
-import { AuthManager } from '@/controllers/authentication/services/AuthManager.ts';
+import { AuthMode } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { GET_CATEGORIES_LIBRARY } from '@/lib/graphql/category/CategoryQuery.ts';
 import { GET_MANGAS_COUNT, GET_MANGAS_LIBRARY } from '@/lib/graphql/manga/MangaQuery.ts';
 
@@ -33,11 +33,23 @@ const read = (): Snapshot => {
     return isUsable ? snapshot : { version: import.meta.url, server, results: {} };
 };
 
+// nothing of a protected server may stay readable in the storage
+const isAllowed = (authMode: AuthMode | undefined): boolean => {
+    if (authMode && authMode !== AuthMode.None) {
+        LibrarySnapshot.clear();
+    }
+
+    return authMode === AuthMode.None;
+};
+
 // keeps what the library shows, to be able to show it right away after a reload, while it gets fetched again
 export const LibrarySnapshot = {
-    save(query: keyof typeof QUERIES, variables: unknown, data: unknown): void {
-        // nothing of a protected server may stay readable in the storage
-        if (AuthManager.isAuthRequired() !== false) {
+    clear(): void {
+        AppStorage.local.setItem(KEY, undefined, false);
+    },
+
+    save(authMode: AuthMode | undefined, query: keyof typeof QUERIES, variables: unknown, data: unknown): void {
+        if (!isAllowed(authMode)) {
             return;
         }
 
@@ -51,8 +63,8 @@ export const LibrarySnapshot = {
         }
     },
 
-    restore(): void {
-        if (AuthManager.isAuthRequired() !== false) {
+    restore(authMode: AuthMode | undefined): void {
+        if (!isAllowed(authMode)) {
             return;
         }
 

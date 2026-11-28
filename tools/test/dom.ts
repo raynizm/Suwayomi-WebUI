@@ -9,4 +9,4 @@
 // has to be preloaded before anything that accesses DOM globals
 import { GlobalRegistrator } from '@happy-dom/global-registrator';
 
-GlobalRegistrator.register();
+GlobalRegistrator.register({ settings: { handleDisabledFileLoadingAsSuccess: true } });

@@ -72,8 +72,8 @@ export function Library() {
     const { t } = useLingui();
     const theme = useTheme();
 
-    // has to happen before the queries read the cache
-    useState(() => LibrarySnapshot.restore());
+    const authMode = requestManager.useGetServerSettings().data?.settings.authMode;
+    useEffect(() => LibrarySnapshot.restore(authMode), [authMode]);
 
     const {
         settings: { showTabSize },
@@ -121,19 +121,19 @@ export function Library() {
 
     useEffect(() => {
         if (categoriesResponse) {
-            LibrarySnapshot.save('GET_CATEGORIES_LIBRARY', categoriesVariables, categoriesResponse);
+            LibrarySnapshot.save(authMode, 'GET_CATEGORIES_LIBRARY', categoriesVariables, categoriesResponse);
         }
-    }, [categoriesResponse]);
+    }, [authMode, categoriesResponse]);
     useEffect(() => {
         if (librarySizeResponse.data) {
-            LibrarySnapshot.save('GET_MANGAS_COUNT', librarySizeResponse.variables, librarySizeResponse.data);
+            LibrarySnapshot.save(authMode, 'GET_MANGAS_COUNT', librarySizeResponse.variables, librarySizeResponse.data);
         }
-    }, [librarySizeResponse.data]);
+    }, [authMode, librarySizeResponse.data]);
     useEffect(() => {
         if (categoryMangaResponse) {
-            LibrarySnapshot.save('GET_MANGAS_LIBRARY', categoryMangaVariables, categoryMangaResponse);
+            LibrarySnapshot.save(authMode, 'GET_MANGAS_LIBRARY', categoryMangaVariables, categoryMangaResponse);
         }
-    }, [categoryMangaResponse]);
+    }, [authMode, categoryMangaResponse]);
     const categoryMangas = categoryMangaResponse?.mangas.nodes ?? STABLE_EMPTY_ARRAY;
     const {
         visibleMangas: mangas,

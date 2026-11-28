@@ -16,6 +16,7 @@ import { d } from 'koration';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { plural, t as translate } from '@lingui/core/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
+import { LibrarySnapshot } from '@/lib/storage/LibrarySnapshot.ts';
 import { TextSetting } from '@/views/base/components/settings/text/TextSetting.tsx';
 import { NumberSetting } from '@/views/base/components/settings/NumberSetting.tsx';
 import { SelectSetting } from '@/views/base/components/settings/SelectSetting.tsx';
@@ -282,6 +283,10 @@ export const ServerSettings = () => {
                         updateSetting('authMode', mode, (success) => {
                             if (!success) {
                                 return;
+                            }
+
+                            if (mode !== AuthMode.None) {
+                                LibrarySnapshot.clear();
                             }
 
                             if (mode !== AuthMode.UiLogin) {
